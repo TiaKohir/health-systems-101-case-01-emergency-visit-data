@@ -1,0 +1,454 @@
+{
+  "resourceType": "Bundle",
+  "id": "one-ed-visit-synthetic",
+  "type": "collection",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://github.com/TiaKohir/healthcare-it-101",
+        "code": "synthetic",
+        "display": "Synthetic teaching data. Not a real patient."
+      }
+    ]
+  },
+  "entry": [
+    {
+      "fullUrl": "https://example.org/fhir/Organization/example-general",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "example-general",
+        "name": "Example General Hospital (fictional)"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Practitioner/dr-sample",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "dr-sample",
+        "name": [
+          {
+            "prefix": ["Dr."],
+            "given": ["Sam"],
+            "family": "Sample"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Patient/rosa-example",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "rosa-example",
+        "identifier": [
+          {
+            "use": "usual",
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://example.org/mrn",
+            "value": "MRN-000123"
+          }
+        ],
+        "name": [
+          {
+            "given": ["Rosa"],
+            "family": "Example"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1971-05-14"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Encounter/ed-visit-1",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "ed-visit-1",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "EMER",
+          "display": "emergency"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "participant": [
+          { "individual": { "reference": "Practitioner/dr-sample" } }
+        ],
+        "period": {
+          "start": "2026-11-03T21:04:00-08:00",
+          "end": "2026-11-04T00:20:00-08:00"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "29857009",
+                "display": "Chest pain"
+              }
+            ],
+            "text": "Chest pain"
+          }
+        ],
+        "hospitalization": {
+          "dischargeDisposition": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+                "code": "home",
+                "display": "Home"
+              }
+            ]
+          }
+        },
+        "serviceProvider": { "reference": "Organization/example-general" }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/vitals-hr",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "vitals-hr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            { "system": "http://loinc.org", "code": "8867-4", "display": "Heart rate" }
+          ],
+          "text": "Heart rate"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "effectiveDateTime": "2026-11-03T21:08:00-08:00",
+        "valueQuantity": {
+          "value": 96,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/vitals-bp",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "vitals-bp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-6",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "effectiveDateTime": "2026-11-03T21:08:00-08:00",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                { "system": "http://loinc.org", "code": "8480-6", "display": "Systolic blood pressure" }
+              ]
+            },
+            "valueQuantity": {
+              "value": 148,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                { "system": "http://loinc.org", "code": "8462-4", "display": "Diastolic blood pressure" }
+              ]
+            },
+            "valueQuantity": {
+              "value": 92,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/vitals-temp",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "vitals-temp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            { "system": "http://loinc.org", "code": "8310-5", "display": "Body temperature" }
+          ],
+          "text": "Body temperature"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "effectiveDateTime": "2026-11-03T21:08:00-08:00",
+        "valueQuantity": {
+          "value": 36.9,
+          "unit": "C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/ServiceRequest/ekg-order",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "ekg-order",
+        "status": "completed",
+        "intent": "order",
+        "code": {
+          "coding": [
+            { "system": "http://loinc.org", "code": "11524-6", "display": "EKG study" }
+          ],
+          "text": "12-lead EKG"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "authoredOn": "2026-11-03T21:09:00-08:00",
+        "requester": { "reference": "Practitioner/dr-sample" }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/ServiceRequest/trop-order-1",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "trop-order-1",
+        "status": "completed",
+        "intent": "order",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "10839-9",
+              "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Troponin I"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "authoredOn": "2026-11-03T21:12:00-08:00",
+        "requester": { "reference": "Practitioner/dr-sample" }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/DiagnosticReport/ekg-report",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "ekg-report",
+        "status": "final",
+        "basedOn": [{ "reference": "ServiceRequest/ekg-order" }],
+        "code": {
+          "coding": [
+            { "system": "http://loinc.org", "code": "11524-6", "display": "EKG study" }
+          ],
+          "text": "12-lead EKG"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "effectiveDateTime": "2026-11-03T21:13:00-08:00",
+        "issued": "2026-11-03T21:22:00-08:00",
+        "conclusion": "Synthetic example: no acute changes."
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/trop-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "trop-1",
+        "status": "final",
+        "basedOn": [{ "reference": "ServiceRequest/trop-order-1" }],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "10839-9",
+              "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Troponin I"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "effectiveDateTime": "2026-11-03T21:20:00-08:00",
+        "issued": "2026-11-03T22:05:00-08:00",
+        "valueQuantity": {
+          "value": 0.01,
+          "unit": "ng/mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "ng/mL"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/ServiceRequest/trop-order-2",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "trop-order-2",
+        "status": "completed",
+        "intent": "order",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "10839-9",
+              "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Troponin I (repeat)"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "authoredOn": "2026-11-03T22:50:00-08:00",
+        "requester": { "reference": "Practitioner/dr-sample" }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/trop-2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "trop-2",
+        "status": "final",
+        "basedOn": [{ "reference": "ServiceRequest/trop-order-2" }],
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "10839-9",
+              "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Troponin I (repeat)"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "effectiveDateTime": "2026-11-03T23:05:00-08:00",
+        "issued": "2026-11-03T23:41:00-08:00",
+        "valueQuantity": {
+          "value": 0.01,
+          "unit": "ng/mL",
+          "system": "http://unitsofmeasure.org",
+          "code": "ng/mL"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/dx-1",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "dx-1",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "R07.89",
+              "display": "Other chest pain"
+            }
+          ],
+          "text": "Chest pain, heart ruled out"
+        },
+        "subject": { "reference": "Patient/rosa-example" },
+        "encounter": { "reference": "Encounter/ed-visit-1" },
+        "recordedDate": "2026-11-03T23:48:00-08:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="788" viewBox="0 0 1200 788" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Animated timeline of a made-up emergency room visit, one row per team">
+<style>.anim{animation-duration:27.6s;animation-iteration-count:infinite;animation-timing-function:ease-out}.cap,.nowline,.ring{opacity:0}.pop{transform-box:fill-box;transform-origin:center}.grow{transform-box:fill-box;transform-origin:left center}@media (prefers-reduced-motion:reduce){.anim{animation:none!important}}@keyframes c0{0%,0.00%{opacity:0}0.80%,5.72%{opacity:1}6.52%,100%{opacity:0}}@keyframes c1{0%,6.52%{opacity:0}7.32%,12.24%{opacity:1}13.04%,100%{opacity:0}}@keyframes c2{0%,13.04%{opacity:0}13.84%,18.77%{opacity:1}19.57%,100%{opacity:0}}@keyframes c3{0%,19.57%{opacity:0}20.37%,25.29%{opacity:1}26.09%,100%{opacity:0}}@keyframes c4{0%,26.09%{opacity:0}26.89%,31.81%{opacity:1}32.61%,100%{opacity:0}}@keyframes c5{0%,32.61%{opacity:0}33.41%,38.33%{opacity:1}39.13%,100%{opacity:0}}@keyframes c6{0%,39.13%{opacity:0}39.93%,44.85%{opacity:1}45.65%,100%{opacity:0}}@keyframes c7{0%,45.65%{opacity:0}46.45%,51.37%{opacity:1}52.17%,100%{opacity:0}}@keyframes c8{0%,52.17%{opacity:0}52.97%,57.90%{opacity:1}58.70%,100%{opacity:0}}@keyframes c9{0%,58.70%{opacity:0}59.50%,64.42%{opacity:1}65.22%,100%{opacity:0}}@keyframes c10{0%,65.22%{opacity:0}66.02%,70.94%{opacity:1}71.74%,100%{opacity:0}}@keyframes c11{0%,71.74%{opacity:0}72.54%,77.46%{opacity:1}78.26%,100%{opacity:0}}@keyframes cend{0%,78.26%{opacity:0}79.06%,97%{opacity:1}100%{opacity:0}}@keyframes m0{0%,72.94%{opacity:0}73.74%,97%{opacity:1}100%{opacity:0}}@keyframes g0{0%,72.94%{transform:scaleX(0)}75.94%,100%{transform:scaleX(1)}}@keyframes m1{0%,20.77%{opacity:0}21.57%,97%{opacity:1}100%{opacity:0}}@keyframes g1{0%,20.77%{transform:scaleX(0)}23.77%,100%{transform:scaleX(1)}}@keyframes m2{0%,40.33%{opacity:0}41.13%,97%{opacity:1}100%{opacity:0}}@keyframes g2{0%,40.33%{transform:scaleX(0)}43.33%,100%{transform:scaleX(1)}}@keyframes m3{0%,59.90%{opacity:0}60.70%,97%{opacity:1}100%{opacity:0}}@keyframes g3{0%,59.90%{transform:scaleX(0)}62.90%,100%{transform:scaleX(1)}}@keyframes now{0.00%{transform:translateX(0.0px);opacity:0}0.80%{transform:translateX(0.0px);opacity:1}4.52%{transform:translateX(0.0px);opacity:1}6.52%{transform:translateX(17.7px);opacity:1}11.04%{transform:translateX(17.7px);opacity:1}13.04%{transform:translateX(22.1px);opacity:1}17.57%{transform:translateX(22.1px);opacity:1}19.57%{transform:translateX(39.9px);opacity:1}24.09%{transform:translateX(39.9px);opacity:1}26.09%{transform:translateX(70.9px);opacity:1}30.61%{transform:translateX(70.9px);opacity:1}32.61%{transform:translateX(79.7px);opacity:1}37.13%{transform:translateX(79.7px);opacity:1}39.13%{transform:translateX(270.1px);opacity:1}43.65%{transform:translateX(270.1px);opacity:1}45.65%{transform:translateX(469.4px);opacity:1}50.17%{transform:translateX(469.4px);opacity:1}52.17%{transform:translateX(535.9px);opacity:1}56.70%{transform:translateX(535.9px);opacity:1}58.70%{transform:translateX(695.3px);opacity:1}63.22%{transform:translateX(695.3px);opacity:1}65.22%{transform:translateX(726.3px);opacity:1}69.74%{transform:translateX(726.3px);opacity:1}71.74%{transform:translateX(868.0px);opacity:1}78.26%{transform:translateX(868.0px);opacity:1}79.06%{transform:translateX(868.0px);opacity:0}100.00%{transform:translateX(868.0px);opacity:0}}@keyframes s0{0%,0.00%{opacity:0}0.80%,97%{opacity:1}100%{opacity:0}}@keyframes r0{0%,0.00%{opacity:0;transform:scale(1)}0.40%{opacity:.6;transform:scale(1)}6.00%,100%{opacity:0;transform:scale(3.4)}}@keyframes s1{0%,6.52%{opacity:0}7.32%,97%{opacity:1}100%{opacity:0}}@keyframes r1{0%,6.52%{opacity:0;transform:scale(1)}6.92%{opacity:.6;transform:scale(1)}12.52%,100%{opacity:0;transform:scale(3.4)}}@keyframes s2{0%,13.04%{opacity:0}13.84%,97%{opacity:1}100%{opacity:0}}@keyframes r2{0%,13.04%{opacity:0;transform:scale(1)}13.44%{opacity:.6;transform:scale(1)}19.04%,100%{opacity:0;transform:scale(3.4)}}@keyframes s3{0%,19.57%{opacity:0}20.37%,97%{opacity:1}100%{opacity:0}}@keyframes r3{0%,19.57%{opacity:0;transform:scale(1)}19.97%{opacity:.6;transform:scale(1)}25.57%,100%{opacity:0;transform:scale(3.4)}}@keyframes s4{0%,26.09%{opacity:0}26.89%,97%{opacity:1}100%{opacity:0}}@keyframes r4{0%,26.09%{opacity:0;transform:scale(1)}26.49%{opacity:.6;transform:scale(1)}32.09%,100%{opacity:0;transform:scale(3.4)}}@keyframes s5{0%,32.61%{opacity:0}33.41%,97%{opacity:1}100%{opacity:0}}@keyframes r5{0%,32.61%{opacity:0;transform:scale(1)}33.01%{opacity:.6;transform:scale(1)}38.61%,100%{opacity:0;transform:scale(3.4)}}@keyframes s6{0%,39.13%{opacity:0}39.93%,97%{opacity:1}100%{opacity:0}}@keyframes r6{0%,39.13%{opacity:0;transform:scale(1)}39.53%{opacity:.6;transform:scale(1)}45.13%,100%{opacity:0;transform:scale(3.4)}}@keyframes s7{0%,45.65%{opacity:0}46.45%,97%{opacity:1}100%{opacity:0}}@keyframes r7{0%,45.65%{opacity:0;transform:scale(1)}46.05%{opacity:.6;transform:scale(1)}51.65%,100%{opacity:0;transform:scale(3.4)}}@keyframes s8{0%,52.17%{opacity:0}52.97%,97%{opacity:1}100%{opacity:0}}@keyframes r8{0%,52.17%{opacity:0;transform:scale(1)}52.57%{opacity:.6;transform:scale(1)}58.17%,100%{opacity:0;transform:scale(3.4)}}@keyframes s9{0%,58.70%{opacity:0}59.50%,97%{opacity:1}100%{opacity:0}}@keyframes r9{0%,58.70%{opacity:0;transform:scale(1)}59.10%{opacity:.6;transform:scale(1)}64.70%,100%{opacity:0;transform:scale(3.4)}}@keyframes s10{0%,65.22%{opacity:0}66.02%,97%{opacity:1}100%{opacity:0}}@keyframes r10{0%,65.22%{opacity:0;transform:scale(1)}65.62%{opacity:.6;transform:scale(1)}71.22%,100%{opacity:0;transform:scale(3.4)}}@keyframes s11{0%,71.74%{opacity:0}72.54%,97%{opacity:1}100%{opacity:0}}@keyframes r11{0%,71.74%{opacity:0;transform:scale(1)}72.14%{opacity:.6;transform:scale(1)}77.74%,100%{opacity:0;transform:scale(3.4)}}</style>
+<rect width="1200" height="788" rx="12" fill="#ffffff"/>
+<text x="24" y="40" font-size="20" font-weight="700" fill="#191919">Case 01 · Chest pain at 9:04 PM</text>
+<text x="24" y="64" font-size="13" fill="#666666">Health Systems 101 · Rosa's ER visit as the hospital's computers recorded it. Rosa is made up. Blue dots: things that happened. Orange bars: what the hospital measures.</text>
+<rect x="24" y="80" width="1152" height="44" rx="8" fill="#eef5fd"/>
+<line x1="220.0" y1="156" x2="220.0" y2="546" stroke="#e6e6e6"/>
+<text x="220.0" y="148" font-size="12" fill="#666666" text-anchor="middle">21:00</text>
+<line x1="352.9" y1="156" x2="352.9" y2="546" stroke="#e6e6e6"/>
+<text x="352.9" y="148" font-size="12" fill="#666666" text-anchor="middle">21:30</text>
+<line x1="485.7" y1="156" x2="485.7" y2="546" stroke="#e6e6e6"/>
+<text x="485.7" y="148" font-size="12" fill="#666666" text-anchor="middle">22:00</text>
+<line x1="618.6" y1="156" x2="618.6" y2="546" stroke="#e6e6e6"/>
+<text x="618.6" y="148" font-size="12" fill="#666666" text-anchor="middle">22:30</text>
+<line x1="751.4" y1="156" x2="751.4" y2="546" stroke="#e6e6e6"/>
+<text x="751.4" y="148" font-size="12" fill="#666666" text-anchor="middle">23:00</text>
+<line x1="884.3" y1="156" x2="884.3" y2="546" stroke="#e6e6e6"/>
+<text x="884.3" y="148" font-size="12" fill="#666666" text-anchor="middle">23:30</text>
+<line x1="1017.1" y1="156" x2="1017.1" y2="546" stroke="#e6e6e6"/>
+<text x="1017.1" y="148" font-size="12" fill="#666666" text-anchor="middle">00:00</text>
+<line x1="1150.0" y1="156" x2="1150.0" y2="546" stroke="#e6e6e6"/>
+<text x="1150.0" y="148" font-size="12" fill="#666666" text-anchor="middle">00:30</text>
+<line x1="24" y1="226" x2="1150" y2="226" stroke="#e6e6e6"/>
+<text x="24" y="190" font-size="14" font-weight="600" fill="#191919">Front desk</text>
+<text x="24" y="208" font-size="12" fill="#666666">check-in system (ADT)</text>
+<line x1="24" y1="290" x2="1150" y2="290" stroke="#e6e6e6"/>
+<text x="24" y="254" font-size="14" font-weight="600" fill="#191919">Triage nurse</text>
+<text x="24" y="272" font-size="12" fill="#666666">charting screen (EHR)</text>
+<line x1="24" y1="354" x2="1150" y2="354" stroke="#e6e6e6"/>
+<text x="24" y="318" font-size="14" font-weight="600" fill="#191919">Doctor</text>
+<text x="24" y="336" font-size="12" fill="#666666">ordering screen (CPOE)</text>
+<line x1="24" y1="418" x2="1150" y2="418" stroke="#e6e6e6"/>
+<text x="24" y="382" font-size="14" font-weight="600" fill="#191919">EKG tech</text>
+<text x="24" y="400" font-size="12" fill="#666666">EKG machine</text>
+<line x1="24" y1="482" x2="1150" y2="482" stroke="#e6e6e6"/>
+<text x="24" y="446" font-size="14" font-weight="600" fill="#191919">Nurse, blood draw</text>
+<text x="24" y="464" font-size="12" fill="#666666">chart + sample labels</text>
+<line x1="24" y1="546" x2="1150" y2="546" stroke="#e6e6e6"/>
+<text x="24" y="510" font-size="14" font-weight="600" fill="#191919">Lab</text>
+<text x="24" y="528" font-size="12" fill="#666666">lab computer (LIS)</text>
+<text class="anim cap" style="animation-name:c0" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">21:04</tspan><tspan dx="12">Rosa walks into the emergency room with chest pain. The front desk checks her in.</tspan></text>
+<text class="anim cap" style="animation-name:c1" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">21:08</tspan><tspan dx="12">A nurse checks her vital signs: heart rate 96 beats/minute, blood pressure 148/92 mmHg and temperature 36.9 C.</tspan></text>
+<text class="anim cap" style="animation-name:c2" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">21:09</tspan><tspan dx="12">The doctor orders a heart tracing (EKG) and a blood test that looks for heart damage (troponin).</tspan></text>
+<text class="anim cap" style="animation-name:c3" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">21:13</tspan><tspan dx="12">A tech records the heart tracing (EKG), 9 minutes after Rosa walked in.</tspan></text>
+<text class="anim cap" style="animation-name:c4" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">21:20</tspan><tspan dx="12">A nurse draws Rosa's blood for the heart-damage test.</tspan></text>
+<text class="anim cap" style="animation-name:c5" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">21:22</tspan><tspan dx="12">The doctor reads the tracing. Verdict in this made-up example: no acute changes.</tspan></text>
+<text class="anim cap" style="animation-name:c6" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">22:05</tspan><tspan dx="12">The lab posts the result: 0.01 ng/mL, 45 minutes after the blood was drawn. (Made-up number.)</tspan></text>
+<text class="anim cap" style="animation-name:c7" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">22:50</tspan><tspan dx="12">The doctor orders the same blood test again, a few hours later.</tspan></text>
+<text class="anim cap" style="animation-name:c8" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">23:05</tspan><tspan dx="12">A nurse draws blood again for the repeat test.</tspan></text>
+<text class="anim cap" style="animation-name:c9" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">23:41</tspan><tspan dx="12">The lab posts the repeat result: 0.01 ng/mL, 36 minutes after the blood was drawn. (Made-up number.)</tspan></text>
+<text class="anim cap" style="animation-name:c10" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">23:48</tspan><tspan dx="12">The doctor records the diagnosis: chest pain, heart ruled out. It's stored as a billing code, R07.89.</tspan></text>
+<text class="anim cap" style="animation-name:c11" x="40" y="108" font-size="15" fill="#191919"><tspan font-weight="700">00:20</tspan><tspan dx="12">Rosa goes home. The visit closes 3 hours 16 minutes after she walked in.</tspan></text>
+<text class="anim" style="animation-name:cend" x="40" y="108" font-size="15" font-weight="600" fill="#191919">That's the whole visit. Every orange bar is two timestamps subtracted, usually from two different teams' computers.</text>
+<text x="24" y="582" font-size="13" font-weight="700" fill="#191919">What the hospital measures</text>
+<text x="24" y="615" font-size="13" fill="#191919">Time in the ER</text>
+<text x="24" y="630" font-size="11" fill="#666666">length of stay (LOS)</text>
+<g class="anim" style="animation-name:m0">
+<line x1="237.7" y1="194" x2="237.7" y2="610" stroke="#b3b3b3" stroke-dasharray="2 3"/>
+<line x1="1105.7" y1="194" x2="1105.7" y2="610" stroke="#b3b3b3" stroke-dasharray="2 3"/>
+<rect class="anim grow" style="animation-name:g0" x="237.7" y="604" width="868.0" height="12" rx="4" fill="#f47230"><title>Time in the ER (length of stay (LOS)): 21:04 to 00:20</title></rect>
+<text x="1113.7" y="615" font-size="13" font-weight="600" fill="#191919">3h 16m</text>
+</g>
+<text x="24" y="651" font-size="13" fill="#191919">Walk-in to heart tracing</text>
+<text x="24" y="666" font-size="11" fill="#666666">door-to-EKG</text>
+<g class="anim" style="animation-name:m1">
+<line x1="237.7" y1="194" x2="237.7" y2="646" stroke="#b3b3b3" stroke-dasharray="2 3"/>
+<line x1="277.6" y1="386" x2="277.6" y2="646" stroke="#b3b3b3" stroke-dasharray="2 3"/>
+<rect class="anim grow" style="animation-name:g1" x="237.7" y="640" width="39.9" height="12" rx="4" fill="#f47230"><title>Walk-in to heart tracing (door-to-EKG): 21:04 to 21:13</title></rect>
+<text x="285.6" y="651" font-size="13" font-weight="600" fill="#191919">9 min</text>
+</g>
+<text x="24" y="687" font-size="13" fill="#191919">Blood test: drawn to result</text>
+<text x="24" y="702" font-size="11" fill="#666666">lab turnaround time (TAT)</text>
+<g class="anim" style="animation-name:m2">
+<line x1="308.6" y1="450" x2="308.6" y2="682" stroke="#b3b3b3" stroke-dasharray="2 3"/>
+<line x1="507.9" y1="514" x2="507.9" y2="682" stroke="#b3b3b3" stroke-dasharray="2 3"/>
+<rect class="anim grow" style="animation-name:g2" x="308.6" y="676" width="199.3" height="12" rx="4" fill="#f47230"><title>Blood test: drawn to result (lab turnaround time (TAT)): 21:20 to 22:05</title></rect>
+<text x="515.9" y="687" font-size="13" font-weight="600" fill="#191919">45 min</text>
+</g>
+<text x="24" y="723" font-size="13" fill="#191919">Repeat test: drawn to result</text>
+<text x="24" y="738" font-size="11" fill="#666666">lab turnaround time (TAT)</text>
+<g class="anim" style="animation-name:m3">
+<line x1="773.6" y1="450" x2="773.6" y2="718" stroke="#b3b3b3" stroke-dasharray="2 3"/>
+<line x1="933.0" y1="514" x2="933.0" y2="718" stroke="#b3b3b3" stroke-dasharray="2 3"/>
+<rect class="anim grow" style="animation-name:g3" x="773.6" y="712" width="159.4" height="12" rx="4" fill="#f47230"><title>Repeat test: drawn to result (lab turnaround time (TAT)): 23:05 to 23:41</title></rect>
+<text x="941.0" y="723" font-size="13" font-weight="600" fill="#191919">36 min</text>
+</g>
+<g class="anim nowline" style="animation-name:now"><line x1="237.7" y1="158" x2="237.7" y2="546" stroke="#191919" stroke-width="1.5" stroke-dasharray="4 3"/></g>
+<g class="anim" style="animation-name:s0">
+<circle class="anim ring pop" style="animation-name:r0" cx="237.7" cy="194" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="237.7" cy="194" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>21:04 · Rosa walks into the emergency room with chest pain. The front desk checks her in.</title></circle>
+<text x="246.7" y="184" font-size="12" fill="#191919" text-anchor="start">Checks in: chest pain</text>
+</g>
+<g class="anim" style="animation-name:s1">
+<circle class="anim ring pop" style="animation-name:r1" cx="255.4" cy="258" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="255.4" cy="258" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>21:08 · A nurse checks her vital signs: heart rate 96 beats/minute, blood pressure 148/92 mmHg and temperature 36.9 C.</title></circle>
+<text x="264.4" y="248" font-size="12" fill="#191919" text-anchor="start">Heart rate, BP and temp</text>
+</g>
+<g class="anim" style="animation-name:s2">
+<circle class="anim ring pop" style="animation-name:r2" cx="259.9" cy="322" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="259.9" cy="322" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>21:09 · The doctor orders a heart tracing (EKG) and a blood test that looks for heart damage (troponin).</title></circle>
+<circle class="anim ring pop" style="animation-name:r2" cx="273.1" cy="322" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="273.1" cy="322" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>21:12 · The doctor orders a heart tracing (EKG) and a blood test that looks for heart damage (troponin).</title></circle>
+<text x="268.9" y="312" font-size="12" fill="#191919" text-anchor="start">Orders EKG + blood test</text>
+</g>
+<g class="anim" style="animation-name:s3">
+<circle class="anim ring pop" style="animation-name:r3" cx="277.6" cy="386" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="277.6" cy="386" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>21:13 · A tech records the heart tracing (EKG), 9 minutes after Rosa walked in.</title></circle>
+<text x="286.6" y="376" font-size="12" fill="#191919" text-anchor="start">Records heart tracing</text>
+</g>
+<g class="anim" style="animation-name:s4">
+<circle class="anim ring pop" style="animation-name:r4" cx="308.6" cy="450" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="308.6" cy="450" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>21:20 · A nurse draws Rosa's blood for the heart-damage test.</title></circle>
+<text x="317.6" y="440" font-size="12" fill="#191919" text-anchor="start">Draws blood</text>
+</g>
+<g class="anim" style="animation-name:s5">
+<circle class="anim ring pop" style="animation-name:r5" cx="317.4" cy="322" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="317.4" cy="322" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>21:22 · The doctor reads the tracing. Verdict in this made-up example: no acute changes.</title></circle>
+<text x="326.4" y="342" font-size="12" fill="#191919" text-anchor="start">Reads the tracing</text>
+</g>
+<g class="anim" style="animation-name:s6">
+<circle class="anim ring pop" style="animation-name:r6" cx="507.9" cy="514" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="507.9" cy="514" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>22:05 · The lab posts the result: 0.01 ng/mL, 45 minutes after the blood was drawn. (Made-up number.)</title></circle>
+<text x="516.9" y="504" font-size="12" fill="#191919" text-anchor="start">Result: 0.01 ng/mL</text>
+</g>
+<g class="anim" style="animation-name:s7">
+<circle class="anim ring pop" style="animation-name:r7" cx="707.1" cy="322" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="707.1" cy="322" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>22:50 · The doctor orders the same blood test again, a few hours later.</title></circle>
+<text x="716.1" y="312" font-size="12" fill="#191919" text-anchor="start">Orders blood test again</text>
+</g>
+<g class="anim" style="animation-name:s8">
+<circle class="anim ring pop" style="animation-name:r8" cx="773.6" cy="450" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="773.6" cy="450" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>23:05 · A nurse draws blood again for the repeat test.</title></circle>
+<text x="782.6" y="440" font-size="12" fill="#191919" text-anchor="start">Draws blood again</text>
+</g>
+<g class="anim" style="animation-name:s9">
+<circle class="anim ring pop" style="animation-name:r9" cx="933.0" cy="514" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="933.0" cy="514" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>23:41 · The lab posts the repeat result: 0.01 ng/mL, 36 minutes after the blood was drawn. (Made-up number.)</title></circle>
+<text x="942.0" y="504" font-size="12" fill="#191919" text-anchor="start">Repeat result: 0.01 ng/mL</text>
+</g>
+<g class="anim" style="animation-name:s10">
+<circle class="anim ring pop" style="animation-name:r10" cx="964.0" cy="322" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="964.0" cy="322" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>23:48 · The doctor records the diagnosis: chest pain, heart ruled out. It's stored as a billing code, R07.89.</title></circle>
+<text x="973.0" y="312" font-size="12" fill="#191919" text-anchor="start">Diagnosis: R07.89</text>
+</g>
+<g class="anim" style="animation-name:s11">
+<circle class="anim ring pop" style="animation-name:r11" cx="1105.7" cy="194" r="6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="1105.7" cy="194" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>00:20 · Rosa goes home. The visit closes 3 hours 16 minutes after she walked in.</title></circle>
+<text x="1114.7" y="184" font-size="12" fill="#191919" text-anchor="start">Goes home</text>
+</g>
+<text x="24" y="774" font-size="11" fill="#666666">Source: data/visit_bundle.json (synthetic FHIR R4). Drawn and animated by timeline_chart.py, standard-library Python. Loops every 28 seconds.</text>
+</svg>

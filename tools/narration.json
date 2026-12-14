@@ -1,0 +1,50 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "title_card": {
+    "series": "Health Systems 101 · Case 01",
+    "title": "How an emergency visit becomes data",
+    "tagline": "A learning series on how hospitals run on data. Follow one patient. Learn the whole system.",
+    "note": "Rosa is made up. The way her visit gets recorded is real."
+  },
+  "end_card": {
+    "heading": "That's Case 01",
+    "clone": "github.com/TiaKohir/health-systems-101-case-01-emergency-visit-data",
+    "next": "Next quarter · Case 02: Patient identity and record matching",
+    "by": "Tia Kohir · Women Techmakers Ambassador",
+    "small": "Synthetic data only. Narrated by an AI voice (Kokoro, Apache-2.0)."
+  },
+  "scenes": [
+    {"id": "title", "min": 9, "lines": [
+      {"say": "At nine oh four one night, Rosa walks into an emergency room with chest pain.",
+       "show": "At 9:04 one night, Rosa walks into an emergency room with chest pain."},
+      {"say": "She's made up. What happens to her data is real."}
+    ]},
+    {"id": "chart", "min": 17, "lines": [
+      {"say": "Over the next three hours, six teams touch her visit."},
+      {"say": "Front desk, triage nurse, doctor, E-K-G tech, the blood draw, and the lab.",
+       "show": "Front desk, triage nurse, doctor, EKG tech, the blood draw, and the lab."},
+      {"say": "Each one types into a different computer."}
+    ]},
+    {"id": "terminal", "min": 12, "lines": [
+      {"say": "This repo holds the whole visit as one file of hospital-standard data, called F-H-I-R. You say it like fire.",
+       "show": "This repo holds the whole visit as one file of hospital-standard data, called FHIR (you say it \"fire\")."},
+      {"say": "One command turns it back into a timeline anyone can read."}
+    ]},
+    {"id": "story", "min": 24, "lines": [
+      {"say": "Or click through it yourself."},
+      {"say": "Every step says what happened in plain English, who did it, and which computer wrote it down."},
+      {"say": "The raw record is always one click away."}
+    ]},
+    {"id": "measures", "min": 14, "lines": [
+      {"say": "Here's the part most people miss."},
+      {"say": "Almost every number a hospital tracks is just two timestamps subtracted, usually from two different computers."},
+      {"say": "When a dashboard looks wrong, somebody grabbed the wrong clock."}
+    ]},
+    {"id": "end", "min": 12, "lines": [
+      {"say": "That's case one. Clone it and run it in thirty seconds. No medical background needed.",
+       "show": "That's Case 01. Clone it and run it in thirty seconds. No medical background needed."},
+      {"say": "Next quarter: the woman with two records."}
+    ]}
+  ]
+}

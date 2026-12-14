@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chest pain at 9:04 PM</title>
+<meta name="claude:search" content="Case 01 of Health Systems 101: an animated, click-through story of one made-up emergency room visit, drawn as a swimlane timeline with one row per hospital team. Play it or step through it: each step explains in plain English what happened, who did it, which computer recorded it and the raw FHIR data behind it, while bars for hospital metrics like length of stay fill in. A healthcare IT explainer for people with no medical background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141b);--ink:light-dark(#14171c,#eef1f5);--ink2:light-dark(#5b6370,#a3abb8);--line:light-dark(#e2e6ed,#2b323d);--band:light-dark(#0e3d7e,#0a2342);--ev:light-dark(#257de0,#338ced);--ms:light-dark(#f47230,#e76624);--soft:light-dark(#eef5fd,#15233a);--card:light-dark(#ffffff,#161c26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{line-height:1.05;margin:0}
+pre{overflow-x:auto}code{overflow-wrap:anywhere}button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff}
+.hero h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+.hero .series{margin:0 0 .5em;color:#a9c4ea;font-size:15px;font-weight:600}
+.hero p{max-width:68ch;margin:.7em 0 0;color:#d4e3f8;font-size:17px}
+.hero small{display:block;margin-top:.8em;color:#a9c4ea;font-size:14px}
+</style>
+<header class="band hero"><div class="wrap">
+<p class="series">Health Systems 101 · Case 01</p>
+<h1>Chest pain at 9:04 PM</h1>
+<p>Follow Rosa's emergency room visit through every team, and every computer, that touches it. Press play, or use the arrow keys. No medical background needed.</p>
+<small>Rosa, her hospital and her test results are made up. The way the visit gets recorded is real.</small>
+</div></header>
+
+<style>
+.stage{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:980px){.stage{grid-template-columns:minmax(0,1fr) 390px}}
+#lanes{width:100%;display:block;overflow:visible}
+.card{background:var(--soft);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.clock{font-size:42px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.count{color:var(--ink2);font-size:14px}
+.what{font-size:20px;line-height:1.4;margin:0;font-weight:600}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.facts dt{color:var(--ink2)}.facts dd{margin:0}
+.why{margin:0;font-size:15px}.why b{color:var(--ink)}
+details summary{cursor:pointer;color:var(--ev);font-weight:600;font-size:15px;min-height:28px}
+details pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;max-height:280px;overflow:auto;margin:8px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.ctrl>button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.ctrl>button.main{background:var(--ev);border-color:var(--ev);color:#fff;min-width:112px}
+button:focus-visible{outline:3px solid var(--ms);outline-offset:2px}
+.pips{display:flex;flex-wrap:wrap;gap:2px}
+.pips button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pips button::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--ev);background:transparent}
+.pips button.done::after{background:var(--ev);opacity:.5}
+.pips button[aria-current=step]::after{background:var(--ev);opacity:1;transform:scale(1.25)}
+.pulse{animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.now{transition:transform .5s ease}
+</style>
+<main class="band"><div class="wrap">
+<div class="stage">
+  <div>
+    <svg id="lanes" role="img" aria-label="Swimlane timeline: one row per hospital team, dots for events"></svg>
+    <div class="ctrl">
+      <button id="back" type="button" aria-label="Previous step">Back</button>
+      <button id="play" class="main" type="button">Play</button>
+      <button id="next" type="button" aria-label="Next step">Next</button>
+      <div class="pips" id="pips" aria-label="Jump to a step"></div>
+    </div>
+  </div>
+  <article class="card" aria-live="polite">
+    <div class="top"><div class="clock" id="clock"></div><div class="count" id="count"></div></div>
+    <p class="what" id="what"></p>
+    <dl class="facts">
+      <dt>Who</dt><dd id="who"></dd>
+      <dt>Recorded in</dt><dd id="sys"></dd>
+      <dt>In the data</dt><dd><code id="field"></code></dd>
+    </dl>
+    <p class="why"><b>Why it matters:</b> <span id="why"></span></p>
+    <details id="rawbox"><summary>See the real data for this step</summary><pre id="raw"></pre></details>
+  </article>
+</div>
+</div></main>
+
+<style>
+.measures{border-top:1px solid var(--line)}
+.measures h2{font-size:clamp(26px,3.4vw,36px)}
+.measures>div>p{color:var(--ink2);max-width:70ch;margin:.5em 0 1.2em}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 84px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);transition:opacity .4s}
+.row.wait{opacity:.4}
+.nm{font-weight:600}.nm span{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.track{position:relative;height:14px;border-radius:7px;background:var(--line)}
+.fill{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--ms);transition:width .9s ease-out}
+.val{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 70px}.track{grid-column:1/-1;grid-row:2}}
+.foot{color:var(--ink2);font-size:14px}
+</style>
+<section class="band measures"><div class="wrap">
+<h2>What the hospital measures</h2>
+<p>Every number here is two timestamps subtracted, and the two usually come from different teams' computers. Each bar fills in once the visit reaches it.</p>
+<div id="rows"></div>
+<p class="foot">Synthetic data. Built by scripts/visit_story.py from data/visit_bundle.json. Health Systems 101, Case 01.</p>
+</div></section>
+
+<script type="application/json" id="data">{"lanes": [{"id": "desk", "name": "Front desk", "system": "check-in system (ADT)"}, {"id": "triage", "name": "Triage nurse", "system": "charting screen (EHR)"}, {"id": "doctor", "name": "Doctor", "system": "ordering screen (CPOE)"}, {"id": "tech", "name": "EKG tech", "system": "EKG machine"}, {"id": "draw", "name": "Nurse, blood draw", "system": "chart + sample labels"}, {"id": "lab", "name": "Lab", "system": "lab computer (LIS)"}], "resources": 14, "axis": {"total": 210, "ticks": [{"min": 0, "label": "21:00"}, {"min": 30, "label": "21:30"}, {"min": 60, "label": "22:00"}, {"min": 90, "label": "22:30"}, {"min": 120, "label": "23:00"}, {"min": 150, "label": "23:30"}, {"min": 180, "label": "00:00"}, {"min": 210, "label": "00:30"}]}, "steps": [{"lane": "desk", "who": "Front desk", "system": "check-in system (ADT)", "time": "21:04", "mins": [4], "short": "Checks in: chest pain", "text": "Rosa walks into the emergency room with chest pain. The front desk checks her in.", "field": "Encounter.period.start", "why": "This check-in time starts every clock the hospital measures.", "raw": "{\n  \"resourceType\": \"Encounter\",\n  \"id\": \"ed-visit-1\",\n  \"status\": \"finished\",\n  \"class\": {\n    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\",\n    \"code\": \"EMER\",\n    \"display\": \"emergency\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"participant\": [\n    {\n      \"individual\": {\n        \"reference\": \"Practitioner/dr-sample\"\n      }\n    }\n  ],\n  \"period\": {\n    \"start\": \"2026-11-03T21:04:00-08:00\",\n    \"end\": \"2026-11-04T00:20:00-08:00\"\n  },\n  \"reasonCode\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://snomed.info/sct\",\n          \"code\": \"29857009\",\n          \"display\": \"Chest pain\"\n        }\n      ],\n      \"text\": \"Chest pain\"\n    }\n  ],\n  \"hospitalization\": {\n    \"dischargeDisposition\": {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/discharge-disposition\",\n          \"code\": \"home\",\n          \"display\": \"Home\"\n        }\n      ]\n    }\n  },\n  \"serviceProvider\": {\n    \"reference\": \"Organization/example-general\"\n  }\n}"}, {"lane": "triage", "who": "Triage nurse", "system": "charting screen (EHR)", "time": "21:08", "mins": [8], "short": "Heart rate, BP and temp", "text": "A nurse checks her vital signs: heart rate 96 beats/minute, blood pressure 148/92 mmHg and temperature 36.9 C.", "field": "3 \u00d7 Observation (vital-signs), coded in LOINC", "why": "Each number is its own record with its own timestamp, so one quick check becomes several rows of data.", "raw": "{\n  \"resourceType\": \"Observation\",\n  \"id\": \"vitals-hr\",\n  \"status\": \"final\",\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\",\n          \"code\": \"vital-signs\",\n          \"display\": \"Vital Signs\"\n        }\n      ]\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"8867-4\",\n        \"display\": \"Heart rate\"\n      }\n    ],\n    \"text\": \"Heart rate\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T21:08:00-08:00\",\n  \"valueQuantity\": {\n    \"value\": 96,\n    \"unit\": \"beats/minute\",\n    \"system\": \"http://unitsofmeasure.org\",\n    \"code\": \"/min\"\n  }\n}\n\n{\n  \"resourceType\": \"Observation\",\n  \"id\": \"vitals-bp\",\n  \"status\": \"final\",\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\",\n          \"code\": \"vital-signs\",\n          \"display\": \"Vital Signs\"\n        }\n      ]\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"85354-6\",\n        \"display\": \"Blood pressure panel with all children optional\"\n      }\n    ],\n    \"text\": \"Blood pressure\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T21:08:00-08:00\",\n  \"component\": [\n    {\n      \"code\": {\n        \"coding\": [\n          {\n            \"system\": \"http://loinc.org\",\n            \"code\": \"8480-6\",\n            \"display\": \"Systolic blood pressure\"\n          }\n        ]\n      },\n      \"valueQuantity\": {\n        \"value\": 148,\n        \"unit\": \"mmHg\",\n        \"system\": \"http://unitsofmeasure.org\",\n        \"code\": \"mm[Hg]\"\n      }\n    },\n    {\n      \"code\": {\n        \"coding\": [\n          {\n            \"system\": \"http://loinc.org\",\n            \"code\": \"8462-4\",\n            \"display\": \"Diastolic blood pressure\"\n          }\n        ]\n      },\n      \"valueQuantity\": {\n        \"value\": 92,\n        \"unit\": \"mmHg\",\n        \"system\": \"http://unitsofmeasure.org\",\n        \"code\": \"mm[Hg]\"\n      }\n    }\n  ]\n}\n\n{\n  \"resourceType\": \"Observation\",\n  \"id\": \"vitals-temp\",\n  \"status\": \"final\",\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\",\n          \"code\": \"vital-signs\",\n          \"display\": \"Vital Signs\"\n        }\n      ]\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"8310-5\",\n        \"display\": \"Body temperature\"\n      }\n    ],\n    \"text\": \"Body temperature\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T21:08:00-08:00\",\n  \"valueQuantity\": {\n    \"value\": 36.9,\n    \"unit\": \"C\",\n    \"system\": \"http://unitsofmeasure.org\",\n    \"code\": \"Cel\"\n  }\n}"}, {"lane": "doctor", "who": "Doctor", "system": "ordering screen (CPOE)", "time": "21:09", "mins": [9, 12], "short": "Orders EKG + blood test", "text": "The doctor orders a heart tracing (EKG) and a blood test that looks for heart damage (troponin).", "field": "ServiceRequest \u00d7 2", "why": "An order is only a request. The answer arrives later as a separate record that points back to it.", "raw": "{\n  \"resourceType\": \"ServiceRequest\",\n  \"id\": \"ekg-order\",\n  \"status\": \"completed\",\n  \"intent\": \"order\",\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"11524-6\",\n        \"display\": \"EKG study\"\n      }\n    ],\n    \"text\": \"12-lead EKG\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"authoredOn\": \"2026-11-03T21:09:00-08:00\",\n  \"requester\": {\n    \"reference\": \"Practitioner/dr-sample\"\n  }\n}\n\n{\n  \"resourceType\": \"ServiceRequest\",\n  \"id\": \"trop-order-1\",\n  \"status\": \"completed\",\n  \"intent\": \"order\",\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"10839-9\",\n        \"display\": \"Troponin I.cardiac [Mass/volume] in Serum or Plasma\"\n      }\n    ],\n    \"text\": \"Troponin I\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"authoredOn\": \"2026-11-03T21:12:00-08:00\",\n  \"requester\": {\n    \"reference\": \"Practitioner/dr-sample\"\n  }\n}"}, {"lane": "tech", "who": "EKG tech", "system": "EKG machine", "time": "21:13", "mins": [13], "short": "Records heart tracing", "text": "A tech records the heart tracing (EKG), 9 minutes after Rosa walked in.", "field": "DiagnosticReport.effectiveDateTime", "why": "With chest pain, every minute counts, so hospitals watch the gap from arrival to EKG closely.", "raw": "{\n  \"resourceType\": \"DiagnosticReport\",\n  \"id\": \"ekg-report\",\n  \"status\": \"final\",\n  \"basedOn\": [\n    {\n      \"reference\": \"ServiceRequest/ekg-order\"\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"11524-6\",\n        \"display\": \"EKG study\"\n      }\n    ],\n    \"text\": \"12-lead EKG\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T21:13:00-08:00\",\n  \"issued\": \"2026-11-03T21:22:00-08:00\",\n  \"conclusion\": \"Synthetic example: no acute changes.\"\n}"}, {"lane": "draw", "who": "Nurse, blood draw", "system": "chart + sample labels", "time": "21:20", "mins": [20], "short": "Draws blood", "text": "A nurse draws Rosa's blood for the heart-damage test.", "field": "Observation.effectiveDateTime (when the sample was taken)", "why": "Lab clock #1: the moment the sample is taken.", "raw": "{\n  \"resourceType\": \"Observation\",\n  \"id\": \"trop-1\",\n  \"status\": \"final\",\n  \"basedOn\": [\n    {\n      \"reference\": \"ServiceRequest/trop-order-1\"\n    }\n  ],\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\",\n          \"code\": \"laboratory\",\n          \"display\": \"Laboratory\"\n        }\n      ]\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"10839-9\",\n        \"display\": \"Troponin I.cardiac [Mass/volume] in Serum or Plasma\"\n      }\n    ],\n    \"text\": \"Troponin I\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T21:20:00-08:00\",\n  \"issued\": \"2026-11-03T22:05:00-08:00\",\n  \"valueQuantity\": {\n    \"value\": 0.01,\n    \"unit\": \"ng/mL\",\n    \"system\": \"http://unitsofmeasure.org\",\n    \"code\": \"ng/mL\"\n  }\n}"}, {"lane": "doctor", "who": "Doctor", "system": "ordering screen (CPOE)", "time": "21:22", "mins": [22], "short": "Reads the tracing", "text": "The doctor reads the tracing. Verdict in this made-up example: no acute changes.", "field": "DiagnosticReport.issued + conclusion", "why": "Same report, second timestamp: recorded at one time, read at another.", "raw": "{\n  \"resourceType\": \"DiagnosticReport\",\n  \"id\": \"ekg-report\",\n  \"status\": \"final\",\n  \"basedOn\": [\n    {\n      \"reference\": \"ServiceRequest/ekg-order\"\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"11524-6\",\n        \"display\": \"EKG study\"\n      }\n    ],\n    \"text\": \"12-lead EKG\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T21:13:00-08:00\",\n  \"issued\": \"2026-11-03T21:22:00-08:00\",\n  \"conclusion\": \"Synthetic example: no acute changes.\"\n}"}, {"lane": "lab", "who": "Lab", "system": "lab computer (LIS)", "time": "22:05", "mins": [65], "short": "Result: 0.01 ng/mL", "text": "The lab posts the result: 0.01 ng/mL, 45 minutes after the blood was drawn. (Made-up number.)", "field": "Observation.issued + valueQuantity", "why": "Lab clock #2. Drawn to resulted is the lab's turnaround time.", "raw": "{\n  \"resourceType\": \"Observation\",\n  \"id\": \"trop-1\",\n  \"status\": \"final\",\n  \"basedOn\": [\n    {\n      \"reference\": \"ServiceRequest/trop-order-1\"\n    }\n  ],\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\",\n          \"code\": \"laboratory\",\n          \"display\": \"Laboratory\"\n        }\n      ]\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"10839-9\",\n        \"display\": \"Troponin I.cardiac [Mass/volume] in Serum or Plasma\"\n      }\n    ],\n    \"text\": \"Troponin I\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T21:20:00-08:00\",\n  \"issued\": \"2026-11-03T22:05:00-08:00\",\n  \"valueQuantity\": {\n    \"value\": 0.01,\n    \"unit\": \"ng/mL\",\n    \"system\": \"http://unitsofmeasure.org\",\n    \"code\": \"ng/mL\"\n  }\n}"}, {"lane": "doctor", "who": "Doctor", "system": "ordering screen (CPOE)", "time": "22:50", "mins": [110], "short": "Orders blood test again", "text": "The doctor orders the same blood test again, a few hours later.", "field": "ServiceRequest", "why": "An order is only a request. The answer arrives later as a separate record that points back to it.", "raw": "{\n  \"resourceType\": \"ServiceRequest\",\n  \"id\": \"trop-order-2\",\n  \"status\": \"completed\",\n  \"intent\": \"order\",\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"10839-9\",\n        \"display\": \"Troponin I.cardiac [Mass/volume] in Serum or Plasma\"\n      }\n    ],\n    \"text\": \"Troponin I (repeat)\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"authoredOn\": \"2026-11-03T22:50:00-08:00\",\n  \"requester\": {\n    \"reference\": \"Practitioner/dr-sample\"\n  }\n}"}, {"lane": "draw", "who": "Nurse, blood draw", "system": "chart + sample labels", "time": "23:05", "mins": [125], "short": "Draws blood again", "text": "A nurse draws blood again for the repeat test.", "field": "Observation.effectiveDateTime (when the sample was taken)", "why": "Lab clock #1: the moment the sample is taken.", "raw": "{\n  \"resourceType\": \"Observation\",\n  \"id\": \"trop-2\",\n  \"status\": \"final\",\n  \"basedOn\": [\n    {\n      \"reference\": \"ServiceRequest/trop-order-2\"\n    }\n  ],\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\",\n          \"code\": \"laboratory\",\n          \"display\": \"Laboratory\"\n        }\n      ]\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"10839-9\",\n        \"display\": \"Troponin I.cardiac [Mass/volume] in Serum or Plasma\"\n      }\n    ],\n    \"text\": \"Troponin I (repeat)\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T23:05:00-08:00\",\n  \"issued\": \"2026-11-03T23:41:00-08:00\",\n  \"valueQuantity\": {\n    \"value\": 0.01,\n    \"unit\": \"ng/mL\",\n    \"system\": \"http://unitsofmeasure.org\",\n    \"code\": \"ng/mL\"\n  }\n}"}, {"lane": "lab", "who": "Lab", "system": "lab computer (LIS)", "time": "23:41", "mins": [161], "short": "Repeat result: 0.01 ng/mL", "text": "The lab posts the repeat result: 0.01 ng/mL, 36 minutes after the blood was drawn. (Made-up number.)", "field": "Observation.issued + valueQuantity", "why": "Lab clock #2. Drawn to resulted is the lab's turnaround time.", "raw": "{\n  \"resourceType\": \"Observation\",\n  \"id\": \"trop-2\",\n  \"status\": \"final\",\n  \"basedOn\": [\n    {\n      \"reference\": \"ServiceRequest/trop-order-2\"\n    }\n  ],\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\",\n          \"code\": \"laboratory\",\n          \"display\": \"Laboratory\"\n        }\n      ]\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://loinc.org\",\n        \"code\": \"10839-9\",\n        \"display\": \"Troponin I.cardiac [Mass/volume] in Serum or Plasma\"\n      }\n    ],\n    \"text\": \"Troponin I (repeat)\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"effectiveDateTime\": \"2026-11-03T23:05:00-08:00\",\n  \"issued\": \"2026-11-03T23:41:00-08:00\",\n  \"valueQuantity\": {\n    \"value\": 0.01,\n    \"unit\": \"ng/mL\",\n    \"system\": \"http://unitsofmeasure.org\",\n    \"code\": \"ng/mL\"\n  }\n}"}, {"lane": "doctor", "who": "Doctor", "system": "ordering screen (CPOE)", "time": "23:48", "mins": [168], "short": "Diagnosis: R07.89", "text": "The doctor records the diagnosis: chest pain, heart ruled out. It's stored as a billing code, R07.89.", "field": "Condition, coded in ICD-10-CM", "why": "Billing runs on this code. A professional coder may still change it after reading the whole chart.", "raw": "{\n  \"resourceType\": \"Condition\",\n  \"id\": \"dx-1\",\n  \"clinicalStatus\": {\n    \"coding\": [\n      {\n        \"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\",\n        \"code\": \"active\"\n      }\n    ]\n  },\n  \"verificationStatus\": {\n    \"coding\": [\n      {\n        \"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\",\n        \"code\": \"confirmed\"\n      }\n    ]\n  },\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\",\n          \"code\": \"encounter-diagnosis\",\n          \"display\": \"Encounter Diagnosis\"\n        }\n      ]\n    }\n  ],\n  \"code\": {\n    \"coding\": [\n      {\n        \"system\": \"http://hl7.org/fhir/sid/icd-10-cm\",\n        \"code\": \"R07.89\",\n        \"display\": \"Other chest pain\"\n      }\n    ],\n    \"text\": \"Chest pain, heart ruled out\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"encounter\": {\n    \"reference\": \"Encounter/ed-visit-1\"\n  },\n  \"recordedDate\": \"2026-11-03T23:48:00-08:00\"\n}"}, {"lane": "desk", "who": "Front desk", "system": "check-in system (ADT)", "time": "00:20", "mins": [200], "short": "Goes home", "text": "Rosa goes home. The visit closes 3 hours 16 minutes after she walked in.", "field": "Encounter.period.end", "why": "Check-in to discharge is the length of stay: the headline number on most ER dashboards.", "raw": "{\n  \"resourceType\": \"Encounter\",\n  \"id\": \"ed-visit-1\",\n  \"status\": \"finished\",\n  \"class\": {\n    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\",\n    \"code\": \"EMER\",\n    \"display\": \"emergency\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/rosa-example\"\n  },\n  \"participant\": [\n    {\n      \"individual\": {\n        \"reference\": \"Practitioner/dr-sample\"\n      }\n    }\n  ],\n  \"period\": {\n    \"start\": \"2026-11-03T21:04:00-08:00\",\n    \"end\": \"2026-11-04T00:20:00-08:00\"\n  },\n  \"reasonCode\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://snomed.info/sct\",\n          \"code\": \"29857009\",\n          \"display\": \"Chest pain\"\n        }\n      ],\n      \"text\": \"Chest pain\"\n    }\n  ],\n  \"hospitalization\": {\n    \"dischargeDisposition\": {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/discharge-disposition\",\n          \"code\": \"home\",\n          \"display\": \"Home\"\n        }\n      ]\n    }\n  },\n  \"serviceProvider\": {\n    \"reference\": \"Organization/example-general\"\n  }\n}"}], "measures": [{"name": "Time in the ER", "jargon": "length of stay (LOS)", "value": "3h 16m", "start": 4, "end": 200, "step": 11}, {"name": "Walk-in to heart tracing", "jargon": "door-to-EKG", "value": "9 min", "start": 4, "end": 13, "step": 3}, {"name": "Blood test: drawn to result", "jargon": "lab turnaround time (TAT)", "value": "45 min", "start": 20, "end": 65, "step": 6}, {"name": "Repeat test: drawn to result", "jargon": "lab turnaround time (TAT)", "value": "36 min", "start": 125, "end": 161, "step": 9}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const S = D.steps, L = D.lanes, M = D.measures, A = D.axis, N = S.length;
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const svg = $('lanes');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k = 0, timer = null;
+
+const el = (tag, attrs, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const a in attrs) e.setAttribute(a, attrs[a]);
+  if (text != null) e.textContent = text;
+  return e;
+};
+
+function draw() {
+  const w = svg.clientWidth || 800, narrow = w < 640;
+  const left = narrow ? 96 : 176, right = 12, top = 30, lh = narrow ? 54 : 62;
+  const h = top + lh * L.length + 6;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('height', h);
+  svg.replaceChildren();
+  const x = m => left + (w - left - right) * m / A.total;
+  const laneY = id => top + L.findIndex(l => l.id === id) * lh + lh / 2;
+
+  A.ticks.forEach(t => {
+    if (narrow && t.min % 60) return;
+    svg.append(el('line', {x1: x(t.min), x2: x(t.min), y1: top - 6, y2: h - 6, stroke: 'var(--line)'}));
+    svg.append(el('text', {x: x(t.min), y: top - 12, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink2)'}, t.label));
+  });
+  L.forEach((ln, i) => {
+    const y0 = top + i * lh;
+    svg.append(el('line', {x1: 0, x2: w - right, y1: y0 + lh, y2: y0 + lh, stroke: 'var(--line)'}));
+    svg.append(el('text', {x: 0, y: y0 + lh / 2 - (narrow ? -4 : 2), 'font-size': narrow ? 12 : 14, 'font-weight': 600, fill: 'var(--ink)'}, ln.name));
+    if (!narrow) svg.append(el('text', {x: 0, y: y0 + lh / 2 + 15, 'font-size': 12, fill: 'var(--ink2)'}, ln.system));
+  });
+
+  if (k < N) {
+    const nx = x(S[k].mins[0]);
+    svg.append(el('line', {x1: nx, x2: nx, y1: top - 4, y2: h - 6, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3'}));
+  }
+
+  S.forEach((s, i) => {
+    const y = laneY(s.lane), past = i <= k;
+    s.mins.forEach(m => {
+      if (i === k) svg.append(el('circle', {cx: x(m), cy: y, r: 6, fill: 'none', stroke: 'var(--ev)', 'stroke-width': 2, class: 'pulse'}));
+      svg.append(el('circle', {cx: x(m), cy: y, r: i === k ? 7 : 5.5, fill: past ? 'var(--ev)' : 'var(--bg)', stroke: past ? 'var(--bg)' : 'var(--line)', 'stroke-width': 2}));
+    });
+  });
+
+  const ends = {};
+  S.forEach((s, i) => {
+    if (i > k || (narrow && i !== k)) return;
+    const cx = x(s.mins[0]), cy = laneY(s.lane), wd = s.short.length * (i === k ? 7.2 : 6.6);
+    let lx = cx + 10, anchor = 'start';
+    if (lx + wd > w - right) { lx = cx - 10; anchor = 'end'; }
+    const l0 = anchor === 'start' ? lx : lx - wd, r0 = anchor === 'start' ? lx + wd : lx;
+    const key = r => s.lane + r;
+    const row = (ends[key(0)] ?? -1) < l0 - 6 ? 0 : (ends[key(1)] ?? -1) < l0 - 6 ? 1 : 0;
+    ends[key(row)] = r0;
+    svg.append(el('text', {x: lx, y: row ? cy + 21 : cy - 11, 'text-anchor': anchor, 'font-size': 12,
+      'font-weight': i === k ? 700 : 400, fill: 'var(--ink)'}, s.short));
+  });
+}
+
+function card() {
+  const end = k === N, s = S[Math.min(k, N - 1)];
+  $('clock').textContent = end ? 'Done' : s.time;
+  $('count').textContent = end ? `${N} steps, ${L.length} teams` : `Step ${k + 1} of ${N}`;
+  $('what').textContent = end
+    ? `That's the whole visit: ${N} things happened, recorded by ${L.length} teams in ${L.length} different computers.`
+    : s.text;
+  $('who').textContent = end ? 'Everyone, in turn' : s.who;
+  $('sys').textContent = end ? `${L.length} systems, stitched together later` : s.system;
+  $('field').textContent = end ? `One FHIR Bundle, ${D.resources} resources` : s.field;
+  $('why').textContent = end
+    ? 'Every number below is two of these timestamps subtracted. When a dashboard number looks wrong, it is usually because someone used the wrong clock.'
+    : s.why;
+  $('raw').textContent = end ? '' : s.raw;
+  $('rawbox').hidden = end;
+}
+
+function bars() {
+  $('rows').querySelectorAll('.row').forEach((r, i) => {
+    const m = M[i], done = k >= m.step;
+    r.classList.toggle('wait', !done);
+    r.querySelector('.fill').style.width = done ? ((m.end - m.start) / A.total * 100) + '%' : '0%';
+    r.querySelector('.val').textContent = done ? m.value : '...';
+  });
+}
+
+function pips() {
+  $('pips').querySelectorAll('button').forEach((b, i) => {
+    b.classList.toggle('done', i < k);
+    if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+}
+
+function show(i) {
+  k = Math.max(0, Math.min(N, i));
+  draw(); card(); bars(); pips();
+  $('back').disabled = k === 0;
+  $('next').disabled = k === N;
+  if (!timer) $('play').textContent = k === N ? 'Replay' : 'Play';
+}
+
+function stop() { clearInterval(timer); timer = null; $('play').textContent = k === N ? 'Replay' : 'Play'; }
+function play() {
+  if (k === N) show(0);
+  $('play').textContent = 'Pause';
+  timer = setInterval(() => { if (k >= N) stop(); else { show(k + 1); if (k === N) stop(); } }, 4500);
+}
+
+$('rows').innerHTML = M.map(() =>
+  '<div class="row wait"><div class="nm"></div><div class="track"><div class="fill"></div></div><div class="val"></div></div>').join('');
+$('rows').querySelectorAll('.row').forEach((r, i) => {
+  const nm = r.querySelector('.nm'), sub = document.createElement('span');
+  nm.textContent = M[i].name; sub.textContent = M[i].jargon; nm.append(sub);
+  r.querySelector('.fill').style.left = (M[i].start / A.total * 100) + '%';
+});
+$('pips').innerHTML = S.map(() => '<button type="button"></button>').join('') + '<button type="button"></button>';
+$('pips').querySelectorAll('button').forEach((b, i) => {
+  b.setAttribute('aria-label', i < N ? `Step ${i + 1}: ${S[i].short}` : 'Summary');
+  b.addEventListener('click', () => { stop(); show(i); });
+});
+
+$('back').addEventListener('click', () => { stop(); show(k - 1); });
+$('next').addEventListener('click', () => { stop(); show(k + 1); });
+$('play').addEventListener('click', () => timer ? stop() : play());
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { stop(); show(k + 1); }
+  if (e.key === 'ArrowLeft') { stop(); show(k - 1); }
+});
+const ro = new ResizeObserver(draw);
+ro.observe(svg);
+
+show(0);
+if (!reduce) setTimeout(() => { if (!timer && k === 0) play(); }, 1200);
+}
+</script>
+</body>
+</html>
